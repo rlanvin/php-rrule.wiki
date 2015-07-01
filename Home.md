@@ -22,28 +22,34 @@ The only required key is `FREQUENCY`, which must be one of the following strings
 
 Here is a quick description the other parameters. For more details, check the [iCalendar RFC](https://tools.ietf.org/html/rfc5545#page-40).
 
-Name | Default | Description
------|---------|------------
-`DTSTART` | _now_ | The recurrence start date and time. Can be given as a string understandable by PHP's `DateTime` constructor (for example `2015-07-01 14:46:30`) a UNIX Timestamp (as `int`) or a `DateTime` object.
-`INTERVAL` | 1  | The interval between each `FREQUENCY` iteration. For example, when using `YEARLY`, an interval of 2 means once every two years, but with `HOURLY`, it means once every two hours.
-`WKST` | `MO` | The week start day. Must be one of the following strings `MO`, `TU`, `WE`, `TH`, `FR`, `SA`, `SU`. This will affect recurrences based on weekly periods. Default start of the week is `MO` (Monday).
-`COUNT` | - | How many occurrences will be generated.
-`UNTIL` | - | The limit of the recurrence. Accepts the same formats as `DTSTART`. If a recurrence instance happens to be the same the date given, this will be the last occurrence.
-`BYMONTH` | - | The month(s) to apply the recurrence to, from 1 (January) to 12 (December). It can be a single value, or a comma-separated list or an array.
-`BYWEEKNO` | - | The week number(s) to apply the recurrence to, from 1 to 53 or -53 to -1. Negative values mean that the counting start from the end of the year, so -1 means "the last week of the year". Week numbers have the meaning described in ISO8601, that is, the first week of the year is that containing at least four days of the new year. Week numbers are affected by the `WKST` setting. It can be a single value, or a comma-separated list or an array.
-`BYYEARDAY` | - | The day(s) of the year to apply the recurrence to, from 1 to 366 or -366 to -1. Negative values mean  that the count starts from the end of the year, so -1 means "the last day of the year". It can be a single value, or a comma-separated list or an array.
-`BYMONTHDAY` | - | The day(s) of the month to apply the recurrence to, from 1 to 31 or -31 to -1. Negative values mean that the count starts from the end of the month, so -1 means "the last day the month". It can be a single value, or a comma-separated list or an array.
-`BYDAY` | - | The day(s) of the week to apply the recurrence to from `MO` (Monday) to `SU` (Sunday). Must be one of the following strings: `MO`, `TU`, `WE`, `TH`, `FR`, `SA`, `SU`. It can be a single value, or a comma-separated list or an array.
-`BYHOUR` | - |
-`BYMINUTE` | - |  
-`BYSECOND` | - | 
-`BYSETPOS` | - | 
+Name | Description
+-----|------------
+`DTSTART` | The recurrence start date and time. Can be given as a string understandable by PHP's `DateTime` constructor (for example `2015-07-01 14:46:30`) a UNIX Timestamp (as `int`) or a `DateTime` object. Default is _now_.
+`INTERVAL` | The interval between each `FREQUENCY` iteration. For example, when using `YEARLY`, an interval of 2 means once every two years, but with `HOURLY`, it means once every two hours. Default is 1.
+`WKST` | The week start day. Must be one of the following strings `MO`, `TU`, `WE`, `TH`, `FR`, `SA`, `SU`. This will affect recurrences based on weekly periods. Default is `MO` (Monday).
+`COUNT` | How many occurrences will be generated.
+`UNTIL` | The limit of the recurrence. Accepts the same formats as `DTSTART`. If a recurrence instance happens to be the same the date given, this will be the last occurrence.
+`BYMONTH` | The month(s) to apply the recurrence to, from 1 (January) to 12 (December). It can be a single value, or a comma-separated list or an array.
+`BYWEEKNO` | The week number(s) to apply the recurrence to, from 1 to 53 or -53 to -1. Negative values mean that the counting start from the end of the year, so -1 means "the last week of the year". Week numbers have the meaning described in ISO8601, that is, the first week of the year is that containing at least four days of the new year. Week numbers are affected by the `WKST` setting. It can be a single value, or a comma-separated list or an array. **Warning: negative week numbers are not fully tested yet.**
+`BYYEARDAY` | The day(s) of the year to apply the recurrence to, from 1 to 366 or -366 to -1. Negative values mean  that the count starts from the end of the year, so -1 means "the last day of the year". It can be a single value, or a comma-separated list or an array.
+`BYMONTHDAY` | The day(s) of the month to apply the recurrence to, from 1 to 31 or -31 to -1. Negative values mean that the count starts from the end of the month, so -1 means "the last day the month". It can be a single value, or a comma-separated list or an array.
+`BYDAY` | The day(s) of the week to apply the recurrence to from `MO` (Monday) to `SU` (Sunday). Must be one of the following strings: `MO`, `TU`, `WE`, `TH`, `FR`, `SA`, `SU`. It can be a single value, or a comma-separated list or an array.
+`BYHOUR` | The hour(s) to apply the recurrence to, from 0 to 23. It can be a single value, or a comma-separated list or an array.
+`BYMINUTE` | The minute(s) to apply the recurrence to, from 0 to 59. It can be a single value, or a comma-separated list or an array.
+`BYSECOND` | The second(s) to apply the recurrence to, from 0 to 60. It can be a single value, or a comma-separated list or an array. **Warning: leap second (i.e. second 60) support is not fully tested.**
+`BYSETPOS` | The Nth occurrence (or occurrences) within the valid occurrences inside a frequency period. It can be a single value, or a comma-separated list or an array. Negative values mean that the count starts from the set. For example, a `bysetpos` of -1 if combined with a `MONTHLY` frequency, and a `byweekday` of `MO, TU, WE, TH, FR`, will result in the last work day of every month.
 
 ### Iteration
+
+An instance of `RRule` can be used directly in a `foreach` loop to obtain occurrences.
+
+**Warning: if your rule doesn't have `UNTIL` or `COUNT` parts, it will be an infinite loop ! You MUST take care of exiting the loop yourself.**
 
 ### Array access
 
 ### Methods
+
+The following methods are available:
 
 ### Examples
 
