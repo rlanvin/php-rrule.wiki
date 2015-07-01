@@ -41,17 +41,33 @@ Name | Description
 
 ### Iteration
 
-An instance of `RRule` can be used directly in a `foreach` loop to obtain occurrences.
+An instance of `RRule` can be used directly in a `foreach` loop to obtain occurrences. This is most efficient way to use this class, as the occurrences are only computed one at the time, as you need them.
 
 **Warning: if your rule doesn't have `UNTIL` or `COUNT` parts, it will be an infinite loop ! You MUST take care of exiting the loop yourself.**
+
+Example:
+
+```php
+```
 
 ### Array access
 
 ### Methods
 
-The following methods are available:
+In addition to the Iterator interface and the ArrayAccess interface, the following methods are available:
+
+#### `getOccurrences()`
+
+Return an array of all occurrences for finite rules. This method will throw a `LogicException` if the rule has not `COUNT` or `UNTIL` part, as there is an infinity of occurrences.
+
+#### `occursAt($datetime)`
+
+Return true if `$datetime` is an occurrence of the rule, or false otherwise. `$datetime` can be a string understandable by PHP's `DateTime` constructor (for example `2015-07-01 14:46:30`) a UNIX Timestamp (as `int`) or a `DateTime` object.
 
 ### Examples
+
+```php
+```
 
 ### Notes
 
