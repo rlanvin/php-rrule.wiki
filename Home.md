@@ -9,6 +9,8 @@ The constructor accepts an associative array with all the keywords defined in th
 Example:
 
 ```php
+use RRule\RRule;
+
 // every 2 weeks on Monday, starting now
 $rrule = new RRule([
     'freq' => 'weekly',
@@ -24,7 +26,7 @@ Here is a quick description the other parameters. For more details, check the [i
 
 Name | Description
 -----|------------
-`DTSTART` | The recurrence start date and time. Can be given as a string understandable by PHP's `DateTime` constructor (for example `2015-07-01 14:46:30`) a UNIX Timestamp (as `int`) or a `DateTime` object. Default is _now_.
+`DTSTART` | The recurrence start date and time. Can be given as a string understandable by PHP's `DateTime` constructor (for example `2015-07-01 14:46:30`) a UNIX Timestamp (as `int`) or a `DateTime` object. Default is _now_. Unlike documented in the RFC, this is not necessarily the first recurrence instance, unless it does fit in the specified rules.
 `INTERVAL` | The interval between each `FREQUENCY` iteration. For example, when using `YEARLY`, an interval of 2 means once every two years, but with `HOURLY`, it means once every two hours. Default is 1.
 `WKST` | The week start day. Must be one of the following strings `MO`, `TU`, `WE`, `TH`, `FR`, `SA`, `SU`. This will affect recurrences based on weekly periods. Default is `MO` (Monday).
 `COUNT` | How many occurrences will be generated.
@@ -37,36 +39,159 @@ Name | Description
 `BYHOUR` | The hour(s) to apply the recurrence to, from 0 to 23. It can be a single value, or a comma-separated list or an array.
 `BYMINUTE` | The minute(s) to apply the recurrence to, from 0 to 59. It can be a single value, or a comma-separated list or an array.
 `BYSECOND` | The second(s) to apply the recurrence to, from 0 to 60. It can be a single value, or a comma-separated list or an array. **Warning: leap second (i.e. second 60) support is not fully tested.**
-`BYSETPOS` | The Nth occurrence (or occurrences) within the valid occurrences inside a frequency period. It can be a single value, or a comma-separated list or an array. Negative values mean that the count starts from the set. For example, a `bysetpos` of -1 if combined with a `MONTHLY` frequency, and a `byweekday` of `'MO,TU,WE,TH FR'`, will result in the last work day of every month.
+`BYSETPOS` | The Nth occurrence(s) within the valid occurrences inside a frequency period. It can be a single value, or a comma-separated list or an array. Negative values mean that the count starts from the set. For example, a `bysetpos` of -1 if combined with a `MONTHLY` frequency, and a `byweekday` of `'MO,TU,WE,TH FR'`, will result in the last work day of every month.
 
 ### Iteration
 
 An instance of `RRule` can be used directly in a `foreach` loop to obtain occurrences. This is most efficient way to use this class, as the occurrences are only computed one at the time, as you need them.
+
+Occurrences are [DateTime](http://php.net/manual/en/class.datetime.php) objects.
 
 **Warning: if your rule doesn't have `UNTIL` or `COUNT` parts, it will be an infinite loop ! You MUST take care of exiting the loop yourself.**
 
 Example:
 
 ```php
+use RRule\RRule;
+
+// every 2 days, 5 times
+$rrule = new RRule([
+    'freq' => RRule::DAILY,
+    'interval' => 2,
+    'count' => 5,
+    'dtstart' => '1997-09-02 09:00:00'
+]);
+
+foreach ( $rrule as $occurrence ) {
+    echo $occurrence->format('r'),"\n";
+}
+
+// output:
+// Tue, 02 Sep 1997 09:00:00 +0000
+// Thu, 04 Sep 1997 09:00:00 +0000
+// Sat, 06 Sep 1997 09:00:00 +0000
+// Mon, 08 Sep 1997 09:00:00 +0000
+// Wed, 10 Sep 1997 09:00:00 +0000
 ```
 
 ### Array access
 
+A `RRule` object can also be used as an array to access the Nth occurrence directly.
+
+Example:
+
+```php
+use RRule\RRule;
+
+// every 2 days, 5 times
+$rrule = new RRule([
+    'freq' => RRule::DAILY,
+    'interval' => 2,
+    'count' => 5,
+    'dtstart' => '1997-09-02 09:00:00'
+]);
+
+echo $rrule[0]->format('r'),"\n"; // Tue, 02 Sep 1997 09:00:00 +0000
+echo $rrule[4]->format('r'),"\n"; // Wed, 10 Sep 1997 09:00:00 +0000
+
+var_dump(isset($rrule[0]); // bool(true)
+var_dump(isset($rrule[5]); // bool(false)
+```
+
 ### Methods
 
-In addition to the Iterator interface and the ArrayAccess interface, the following methods are available:
+In addition to the Iterator interface and the ArrayAccess interface, the following methods are available.
+
+#### `count()`
+
+Returns the number of occurrences, for finite rrule only. This method will throw a `LogicException` if the rule has not `COUNT` or `UNTIL` part, as there is an infinity of occurrences.
+
+A `RRule` object implements the `Countable` interface, meaning that you can call `count($rrule)` or `$rrule->count()`.
 
 #### `getOccurrences()`
 
-Return an array of all occurrences for finite rules. This method will throw a `LogicException` if the rule has not `COUNT` or `UNTIL` part, as there is an infinity of occurrences.
+Returns an array of all occurrences, for finite rules only. This method will throw a `LogicException` if the rule has not `COUNT` or `UNTIL` part, as there is an infinity of occurrences.
+
+#### `getOccurrencesBetween($begin, $end)`
+
+Returns an array of all occurrences between `$begin` and `$end` (included). Both dates can be given as a string understandable by PHP's `DateTime` constructor (for example `2015-07-01 14:46:30`) a UNIX Timestamp (as `int`) or a `DateTime` object, or `null`.
+
+* If `$begin` is `null` this method will return all occurrences before `$end`.
+* If `$end` is `null` this method will return all occurrences after `$begin`. If the rule is infinite (no `COUNT` or `UNTIL`) it will throw a `LogicException`.
+* If both are `null` this method is the same as `getOccurrences()`
 
 #### `occursAt($datetime)`
 
-Return true if `$datetime` is an occurrence of the rule, or false otherwise. `$datetime` can be a string understandable by PHP's `DateTime` constructor (for example `2015-07-01 14:46:30`) a UNIX Timestamp (as `int`) or a `DateTime` object.
+Returns true if `$datetime` is an occurrence of the rule, or false otherwise. `$datetime` can be a string understandable by PHP's `DateTime` constructor (for example `2015-07-01 14:46:30`) a UNIX Timestamp (as `int`) or a `DateTime` object.
+
+### Cache
+
+Occurrences are cached the first time they are calculated. If you use the `RRule` instance multiple times, caching will improve the performance considerably.
+
+#### `clearCache()`
+
+Calling this method will clear the intenval cache of the instance, and force it to recalculate the occurrences next time you try to them. **DO NOT use this method while iterating the occurrences** (i.e. inside a foreach loop).
 
 ### Examples
 
+These examples were converted from the RFC. More examples can be found in the unit tests.
+
+Daily, for 10 occurrences.
+
 ```php
+$rrule = new RRule([
+    'freq' => 'daily',
+    'count' => 10,
+    'dtstart' => '1997-09-02 09:00:00'
+]);
+// 1997-09-02 09:00:00
+// 1997-09-03 09:00:00
+// 1997-09-04 09:00:00
+// 1997-09-05 09:00:00
+// 1997-09-06 09:00:00
+// 1997-09-07 09:00:00
+// 1997-09-08 09:00:00
+// 1997-09-09 09:00:00
+// 1997-09-10 09:00:00
+// 1997-09-11 09:00:00
+```
+
+Daily until December 24, 1997
+
+```php
+$rrule = new RRule([
+    'freq' => 'daily',
+    'dtstart' => '1997-09-02 09:00:00',
+    'until' => '1997-12-24 00:00:00'
+]);
+// 1997-09-02 09:00:00
+// 1997-09-03 09:00:00
+// 1997-09-04 09:00:00
+// [...]
+// 1997-12-22 09:00:00
+// 1997-12-23 09:00:00
+```
+
+Everyday in January, for 3 years.
+```php
+$rrule = new RRule([
+    'freq' => 'yearly',
+    'bymonth' => 1,
+    'byday' => 'MO,TU,WE,TH,FR,SA,SU',
+    'dtstart' => '1997-09-02 09:00:00',
+    'until' => '2000-01-31 09:00:00'
+]);
+// 1998-01-01 09:00:00
+// 1998-01-02 09:00:00
+// [...]
+// 1998-01-31 09:00:00
+// 1999-01-01 09:00:00
+// 1999-01-02 09:00:00
+// [...]
+// 1999-01-31 09:00:00
+// 2000-01-01 09:00:00
+// [...]
+// 2000-01-31 09:00:00
 ```
 
 ### Notes
