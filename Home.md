@@ -41,6 +41,17 @@ Name | Description
 `BYSECOND` | The second(s) to apply the recurrence to, from 0 to 60. It can be a single value, or a comma-separated list or an array. **Warning: leap second (i.e. second 60) support is not fully tested.**
 `BYSETPOS` | The Nth occurrence(s) within the valid occurrences inside a frequency period. It can be a single value, or a comma-separated list or an array. Negative values mean that the count starts from the set. For example, a `bysetpos` of -1 if combined with a `MONTHLY` frequency, and a `byweekday` of `'MO,TU,WE,TH FR'`, will result in the last work day of every month.
 
+#### Creation from a string
+
+It is also possible to create a RRule object from an _RFC-like_ syntax by passing a string to the constructor. The string may be a multiple line string, a single line string, or just the `RRULE` property value.
+
+Example:
+
+```php
+new RRule('DTSTART;TZID=America/New_York:19970901T090000
+RRULE:FREQ=DAILY;UNTIL=19971224T000000Z;WKST=SU;BYDAY=MO,WE,FR;BYMONTH=1'),
+```
+
 ### Iteration
 
 An instance of `RRule` can be used directly in a `foreach` loop to obtain occurrences. This is most efficient way to use this class, as the occurrences are only computed one at the time, as you need them.
@@ -123,6 +134,49 @@ Returns an array of all occurrences between `$begin` and `$end` (included). Both
 #### `occursAt($datetime)`
 
 Returns true if `$datetime` is an occurrence of the rule, or false otherwise. `$datetime` can be a string understandable by PHP's `DateTime` constructor (for example `2015-07-01 14:46:30`) a UNIX Timestamp (as `int`) or a `DateTime` object.
+
+### String representation
+
+#### `rfcString()`
+
+Will produce a RFC-compliant string representing the recurrence rule.
+
+#### `humanReadable(array $opt)`
+
+Will produce a human readable description of the recurrence rule. Optionally, you may pass an array of options as the first argument (see table below). Note: this option method will produce better results if PHP `intl` extension is available.
+
+Name | Description
+-----|------------
+`locale` | A locale string to determine the language of the result as well as the date and time format. Default is the current locale, as defined in `Locale::getDefault()`. Examples: `'en'`, `'en_GB'`, `'fr'`, ...
+`date_formatter` | A function that will be called to format `DTSTART` and `UNTIL` (if applicable). Default is to use the PHP `intl` extension if loaded, or format the date as `Y-m-d H:i:s`. If you wish to provide your own, the method takes a `\DateTime` object as first and only argument.
+`date_format` | Only if `intl` extension is available. One of the `IntlDateFormatter` [predefined constants](http://php.net/manual/en/class.intldateformatter.php). Default is `IntlDateFormatter::SHORT`
+`time_format` | Only if `intl` extension is available. One of the  `IntlDateFormatter` [predefined constants](http://php.net/manual/en/class.intldateformatter.php). Default is `IntlDateFormatter::NONE`, `IntlDateFormatter::SHORT` or `IntlDateFormatter::LONG` depending how much the time part is relevant to the rule.
+
+Examples:
+
+```php
+$rule = new RRule('DTSTART;TZID=America/New_York:19970901T090000
+       RRULE:FREQ=WEEKLY;INTERVAL=2;UNTIL=19971224T000000Z;WKST=SU;BYDAY=MO,WE,FR');
+
+echo $rule->humanReadable();
+// every other week on Monday, Wednesday and Friday, starting from 9/1/97, until 12/23/97
+
+echo $rule->humanReadable(['locale' => 'fr']);
+// une semaine sur deux le lundi, mercredi et vendredi, à partir du 01/09/97, jusqu'au 23/12/97
+
+echo $rrule->humanReadable([
+    'locale' => 'en_US',
+    'date_format' => IntlDateFormatter::MEDIUM
+]),"\n\n";
+// every other week on Monday, Wednesday and Friday, starting from Sep 1, 1997, until Dec 23, 1997
+
+echo $rule->humanReadable(['date_formatter' => function($date) { return $date->format('r'); }]);
+// every other week on Monday, Wednesday and Friday, starting from Mon, 01 Sep 1997 09:00:00 -0400, until Wed, 24 Dec 1997 00:00:00 +0000
+```
+
+#### Translations
+
+Translations files are stored in `src\i18n` folder. If your favorite language is missing, feel free to add it and submit a pull request!
 
 ### Cache
 
