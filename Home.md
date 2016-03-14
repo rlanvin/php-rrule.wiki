@@ -26,7 +26,7 @@ Here is a quick description the other parameters. For more details, check the [i
 
 Name | Description
 -----|------------
-`DTSTART` | The recurrence start date and time. Can be given as a string understandable by PHP's `DateTime` constructor (for example `2015-07-01 14:46:30`) a UNIX Timestamp (as `int`) or a `DateTime` object. Default is _now_. Unlike documented in the RFC, this is not necessarily the first recurrence instance, unless it does fit in the specified rules.
+`DTSTART` | The recurrence start date and time. Can be given as a string understandable by PHP's `DateTime` constructor (for example `2015-07-01 14:46:30`) a UNIX Timestamp (as `int`) or a `DateTime` object. Default is _now_. Unlike documented in the RFC, this is not necessarily the first recurrence instance, unless it does fit in the specified rule.
 `INTERVAL` | The interval between each `FREQUENCY` iteration. For example, when using `YEARLY`, an interval of 2 means once every two years, but with `HOURLY`, it means once every two hours. Default is 1.
 `WKST` | The week start day. Must be one of the following strings `MO`, `TU`, `WE`, `TH`, `FR`, `SA`, `SU`. This will affect recurrences based on weekly periods. Default is `MO` (Monday).
 `COUNT` | How many occurrences will be generated.
@@ -56,7 +56,7 @@ RRULE:FREQ=DAILY;UNTIL=19971224T000000Z;WKST=SU;BYDAY=MO,WE,FR;BYMONTH=1'),
 
 An instance of `RRule` can be used directly in a `foreach` loop to obtain occurrences. This is most efficient way to use this class, as the occurrences are only computed one at the time, as you need them.
 
-Occurrences are [DateTime](http://php.net/manual/en/class.datetime.php) objects.
+Occurrences are [DateTime](http://php.net/manual/en/class.datetime.php) objects, of the same timezone as the original `DTSTART` date.
 
 **Warning: if your rule doesn't have `UNTIL` or `COUNT` parts, it will be an infinite loop ! You MUST take care of exiting the loop yourself.**
 
@@ -111,11 +111,11 @@ var_dump(isset($rrule[5]); // bool(false)
 
 ### Methods
 
-In addition to the Iterator interface and the ArrayAccess interface, the following methods are available.
+In addition to the `Iterator` interface and the `ArrayAccess` interface, the following methods are available.
 
 #### `count()`
 
-Returns the number of occurrences, for finite rrule only. This method will throw a `LogicException` if the rule has not `COUNT` or `UNTIL` part, as there is an infinity of occurrences.
+Returns the number of occurrences, for finite rule only. This method will throw a `LogicException` if the rule has not `COUNT` or `UNTIL` part, as there is an infinity of occurrences.
 
 A `RRule` object implements the `Countable` interface, meaning that you can call `count($rrule)` or `$rrule->count()`.
 
@@ -131,9 +131,13 @@ Returns an array of all occurrences between `$begin` and `$end` (included). Both
 * If `$end` is `null` this method will return all occurrences after `$begin`. If the rule is infinite (no `COUNT` or `UNTIL`) it will throw a `LogicException`.
 * If both are `null` this method is the same as `getOccurrences()`
 
+**Note:** If you are working with events, remember that there is no notion of duration. In other words, this method will returns the events that _start_ between `$begin` and `$end`, but **not** the events that started before `$begin` and might still be ongoing due to their duration. If you want the later behavior, you should first subtract duration from `$begin`, to get the occurrences between "begin - duration" and "end".
+
 #### `occursAt($datetime)`
 
 Returns true if `$datetime` is an occurrence of the rule, or false otherwise. `$datetime` can be a string understandable by PHP's `DateTime` constructor (for example `2015-07-01 14:46:30`) a UNIX Timestamp (as `int`) or a `DateTime` object.
+
+**Note:** If you are working with events, remember that there is no notion of duration. In other words, this method will tell you if a event _starts_ as `$datetime`, but **not** if an event is still ongoing at `$datetime`. If you want the later behavior, you should call `getOccurencesBetween()` with "datetime - duration" and "datetime".
 
 ### String representation
 
