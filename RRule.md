@@ -1,6 +1,6 @@
 ## Creation
 
-A RRule object is a immutable value object, i.e. once instanciated you cannot change the recurrence rule. The constructor accepts an associative array with all the keywords defined in the RFC ("rule parts") as key. The keys and the values are case insensitive.
+A RRule object is an immutable value object, i.e. once instanciated you cannot change the recurrence rule. The constructor accepts an associative array with all the keywords defined in the RFC ("rule parts") as key. The keys and the values are case insensitive.
 
 Example:
 

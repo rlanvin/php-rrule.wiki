@@ -1,7 +1,7 @@
 Any `RRule` or `RSet` object will implement this interface and have the following methods.
 
-- [`isFinite`][#isfinite-and-isinfinite]
-- [`isInfinite`][#isfinite-and-isinfinite]
+- [`isFinite`](#isfinite-and-isinfinite)
+- [`isInfinite`](#isfinite-and-isinfinite)
 - [`count`](#count)
 - [`getOccurrences`](#getoccurrences)
 - [`getOccurrencesBetween`](#getoccurrencesbetween)

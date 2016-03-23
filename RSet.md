@@ -2,7 +2,7 @@
 
 ## Creation
 
-A `RSet` object is a recurrence set. It can contains multiple recurrence rules (RRULE), exclusion rules (EXRULES), single dates (RDATE) and exclusion dates (EXDATE). The occurrences calculated will be a combination of all the rules and dates.
+A `RSet` object is a recurrence set. It can contains multiple recurrence rules (RRULE), exclusion rules (EXRULE), single dates (RDATE) and exclusion dates (EXDATE). The resulting occurrences will be a combination of all the rules and dates.
 
 ## Iteration
 
