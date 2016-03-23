@@ -54,7 +54,7 @@ An instance of `RRule` can be used directly in a `foreach` loop to obtain occurr
 
 Occurrences are [DateTime](http://php.net/manual/en/class.datetime.php) objects, of the same timezone as the original `DTSTART` date.
 
-**Warning: if your rule doesn't have `UNTIL` or `COUNT` parts, it will be an infinite loop ! You MUST take care of exiting the loop yourself.**
+**Warning: if your rule doesn't have `UNTIL` or `COUNT` parts, it will be an infinite loop! You MUST take care of exiting the loop yourself.**
 
 Example:
 
@@ -101,8 +101,8 @@ $rrule = new RRule([
 echo $rrule[0]->format('r'),"\n"; // Tue, 02 Sep 1997 09:00:00 +0000
 echo $rrule[4]->format('r'),"\n"; // Wed, 10 Sep 1997 09:00:00 +0000
 
-var_dump(isset($rrule[0]); // bool(true)
-var_dump(isset($rrule[5]); // bool(false)
+var_dump(isset($rrule[0])); // bool(true)
+var_dump(isset($rrule[5])); // bool(false)
 ```
 
 ## Methods
@@ -158,7 +158,7 @@ Occurrences are cached the first time they are calculated. If you use the `RRule
 
 ### `clearCache()`
 
-Calling this method will clear the internal cache of the instance, and force it to recalculate the occurrences next time you try to them. **DO NOT use this method while iterating the occurrences** (i.e. inside a foreach loop).
+Calling this method will clear the internal cache of the instance, and force it to recalculate the occurrences next time you try to them.
 
 ## Examples
 
