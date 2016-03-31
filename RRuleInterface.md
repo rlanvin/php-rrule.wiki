@@ -11,7 +11,7 @@ Any `RRule` or `RSet` object will implement this interface and have the followin
 
 ### `isFinite()` and `isInfinite()`
 
-(version >= 1.1)
+<sub><sup>(version >= 1.1)</sub></sup>
 
 Indicate whether or not the rule has an end (count or until), or is infinite.
 

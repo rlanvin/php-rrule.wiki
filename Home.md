@@ -3,8 +3,8 @@ This library offers a small, complete, and very fast, implementation of the recu
 ## Classes
 
 - [RRule](RRule): The base class that implements a RRULE string and calculates occurrences.
-- [RSet](RSet): A recurrence set to combine multiple RRULE, EXRULE, RDATE and EXDATE. (version >= 1.1)
+- [RSet](RSet): A recurrence set to combine multiple RRULE, EXRULE, RDATE and EXDATE. <sub><sup>(version >= 1.1)</sub></sup>
 
 ## Interface
 
-- [RRuleInterface](RRuleInterface): Any `RRule` or `RSet` object will implement this interface and have these methods. (version >= 1.1)
+- [RRuleInterface](RRuleInterface): Any `RRule` or `RSet` object will implement this interface and have these methods. <sub><sup>(version >= 1.1)</sub></sup>
