@@ -78,10 +78,9 @@ Add a date for exclusion. If this date is an occurrence of any of the rule in th
 
 An instance of `RSet` can be used directly in a `foreach` loop to obtain occurrences. This is most efficient way to use this class, as the occurrences are only computed one at the time, as you need them.
 
-Occurrences are [DateTime](http://php.net/manual/en/class.datetime.php) objects. The timezone of the occurrences returned can vary, if you mixed different timezone when creating the recurrence set.
+Occurrences are [DateTime](http://php.net/manual/en/class.datetime.php) objects. The timezone of the occurrences returned can vary, if you mixed different timezones when creating the recurrence set.
 
 **Warning: if your set contains at least one rule that doesn't have `UNTIL` or `COUNT` parts, it will be an infinite loop! You MUST take care of exiting the loop yourself.**
-
 
 Example:
 

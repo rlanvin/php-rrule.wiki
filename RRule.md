@@ -121,7 +121,8 @@ Will produce a (basic) human readable description of the recurrence rule. Option
 
 Name | Description
 -----|------------
-`locale` | A locale string to determine the language of the result as well as the date and time format. Default is the current locale, as defined in `Locale::getDefault()`. Examples: `'en'`, `'en_GB'`, `'fr'`, ...
+`locale` | A locale string to determine the language of the result as well as the date and time format. Default is the current locale, as defined in `Locale::getDefault()` (with `intl` loaded) or `setlocale()` (without `intl` loaded). Examples: `'en'`, `'en_GB'`, `'fr'`, ...
+`fallback` | A locale to fallback to, in case the main language is not found. Default is `en`. Set it to `null` to disable fallback. <sub><sup>(version >= 1.2)</sub></sup>
 `date_formatter` | A function that will be called to format `DTSTART` and `UNTIL` (if applicable). Default is to use the PHP `intl` extension if loaded, or format the date as `Y-m-d H:i:s`. If you wish to provide your own, the method takes a `\DateTime` object as first and only argument.
 `date_format` | Only if `intl` extension is available. One of the `IntlDateFormatter` [predefined constants](http://php.net/manual/en/class.intldateformatter.php). Default is `IntlDateFormatter::SHORT`
 `time_format` | Only if `intl` extension is available. One of the  `IntlDateFormatter` [predefined constants](http://php.net/manual/en/class.intldateformatter.php). Default is `IntlDateFormatter::NONE`, `IntlDateFormatter::SHORT` or `IntlDateFormatter::LONG` depending how much the time part is relevant to the rule.
