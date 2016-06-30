@@ -22,11 +22,11 @@ Here is a quick description the other parameters. For more details, check the [i
 
 Name | Description
 -----|------------
-`DTSTART` | The recurrence start date and time. Can be given as a string understandable by PHP's `DateTime` constructor (for example `2015-07-01 14:46:30`) a UNIX Timestamp (as `int`) or a `DateTime` object. Default is _now_. Unlike documented in the RFC, this is not necessarily the first recurrence instance, unless it does fit in the specified rule.
+`DTSTART` | The recurrence start date and time. Can be given as a string understandable by PHP's `DateTime` constructor (for example `2015-07-01 14:46:30`) a UNIX Timestamp (as `int`) or a `DateTime` object. If no timezone is provided, the default PHP timezone will be used. Default is _now_. Unlike documented in the RFC, this is not necessarily the first recurrence instance, unless it does fit in the specified rule.
 `INTERVAL` | The interval between each `FREQUENCY` iteration. For example, when using `YEARLY`, an interval of 2 means once every two years, but with `HOURLY`, it means once every two hours. Default is 1.
 `WKST` | The week start day. Must be one of the following strings `MO`, `TU`, `WE`, `TH`, `FR`, `SA`, `SU`. This will affect recurrences based on weekly periods. Default is `MO` (Monday).
 `COUNT` | How many occurrences will be generated.
-`UNTIL` | The limit of the recurrence. Accepts the same formats as `DTSTART`. If a recurrence instance happens to be the same the date given, this will be the last occurrence.
+`UNTIL` | The limit of the recurrence. Accepts the same formats as `DTSTART`. If no timezone is provided, the default PHP timezone will be used. It can be in a different timezone than `DTSTART`. If a recurrence instance happens to be the same the date given, this will be the last occurrence.
 `BYMONTH` | The month(s) to apply the recurrence to, from 1 (January) to 12 (December). It can be a single value, or a comma-separated list or an array.
 `BYWEEKNO` | The week number(s) to apply the recurrence to, from 1 to 53 or -53 to -1. Negative values mean that the counting start from the end of the year, so -1 means "the last week of the year". Week numbers have the meaning described in ISO8601, that is, the first week of the year is that containing at least four days of the new year. Week numbers are affected by the `WKST` setting. It can be a single value, or a comma-separated list or an array. **Warning: negative week numbers are not fully tested yet.**
 `BYYEARDAY` | The day(s) of the year to apply the recurrence to, from 1 to 366 or -366 to -1. Negative values mean  that the count starts from the end of the year, so -1 means "the last day of the year". It can be a single value, or a comma-separated list or an array.
@@ -47,6 +47,17 @@ Example:
 new RRule('DTSTART;TZID=America/New_York:19970901T090000
 RRULE:FREQ=DAILY;UNTIL=19971224T000000Z;WKST=SU;BYDAY=MO,WE,FR;BYMONTH=1'),
 ```
+
+When creating from a string, there is less flexibility on the date formats for `DTSTART` and `UNTIL`. Here is a quick recap of the RFC rules that applies:
+
+`DTSTART`  | `UNTIL` | Comment
+-----------|---------|---------
+Date (`19970901`) | Date |
+Date with local time (`19970901T090000`) | Date with local time | PHP's default timezone will be used
+Date with UTC time (`19970901T090000Z`) | Date with UTC time |
+Date with local time and time zone reference (`TZID=America/New_York:19980119T020000`) | Date with UTC time (`19970901T090000Z`) | There is no way to specify a different timezone for UNTIL in the RFC syntax.
+
+For versions >= 1.3, the lib will throw an `InvalidArgumentException` if the string is invalid.
 
 ## Iteration
 
@@ -111,9 +122,11 @@ In addition to the `Iterator` interface and the `ArrayAccess` interface, the met
 
 ## String representation
 
-### `rfcString()`
+### `rfcString($include_timezone = true)`
 
 Will produce a RFC-compliant string representing the recurrence rule.
+
+By default, the lib will produce a `DTSTART` value with local time and timezone reference, even if only a date was passed originally (the time will be `00:00:00` and the timezone your default timezone). If the `UNTIL` part is present, it will be in `UTC`. For version >= 1.3, if the parameter `$include_timezone` is false, `DTSTART` and `UNTIL` will be dates with local time (e.g. `19970901T120000`) *without* timezone information. `UNTIL` will be converted to the same timezone as `DTSTART` if they were different.
 
 ### `humanReadable(array $opt)`
 
