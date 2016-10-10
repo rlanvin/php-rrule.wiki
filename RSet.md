@@ -15,7 +15,7 @@ Add a recurrence rule to the set.
 Example:
 
 ```php
-use RRule\Rset;
+use RRule\RSet;
 $rset = new RSet();
 $rset->addRRule(array(
     'FREQ' => 'YEARLY',
@@ -45,7 +45,7 @@ Add a single date to the set. This date will be returned as an occurrence, even 
 Example:
 
 ```php
-use RRule\Rset;
+use RRule\RSet;
 $rset = new RSet();
 $rset->addRRule(array(
     'FREQ' => 'YEARLY',
