@@ -137,6 +137,30 @@ var_dump(isset($rset[4])); // bool(false)
 
 In addition to the `Iterator` interface and the `ArrayAccess` interface, the methods from the [RRuleInterface](RRuleInterface) are available. Please check the corresponding wiki page.
 
+### `getRRules()`
+
+<sub><sup>(version >= 1.4)</sub></sup>
+
+Returns a list of all the rules added with `addRRule()`.
+
+### `getExRules()`
+
+<sub><sup>(version >= 1.4)</sub></sup>
+
+Returns a list of all the rules added with `addExRule()`.
+
+### `getDates()`
+
+<sub><sup>(version >= 1.4)</sub></sup>
+
+Returns a list of all the dates added with `addDate()`.
+
+### `getExDates()`
+
+<sub><sup>(version >= 1.4)</sub></sup>
+
+Returns a list of all the dates added with `addExDate()`.
+
 ## Cache
 
 Occurrences are cached the first time they are calculated. If you use the `RSet` instance multiple times, caching will improve the performance considerably.

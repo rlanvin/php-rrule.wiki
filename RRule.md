@@ -31,7 +31,7 @@ Name | Description
 `BYWEEKNO` | The week number(s) to apply the recurrence to, from 1 to 53 or -53 to -1. Negative values mean that the counting start from the end of the year, so -1 means "the last week of the year". Week numbers have the meaning described in ISO8601, that is, the first week of the year is that containing at least four days of the new year. Week numbers are affected by the `WKST` setting. It can be a single value, or a comma-separated list or an array. **Warning: negative week numbers are not fully tested yet.**
 `BYYEARDAY` | The day(s) of the year to apply the recurrence to, from 1 to 366 or -366 to -1. Negative values mean  that the count starts from the end of the year, so -1 means "the last day of the year". It can be a single value, or a comma-separated list or an array.
 `BYMONTHDAY` | The day(s) of the month to apply the recurrence to, from 1 to 31 or -31 to -1. Negative values mean that the count starts from the end of the month, so -1 means "the last day the month". It can be a single value, or a comma-separated list or an array.
-`BYDAY` | The day(s) of the week to apply the recurrence to from `MO` (Monday) to `SU` (Sunday). Must be one of the following strings: `MO`, `TU`, `WE`, `TH`, `FR`, `SA`, `SU`. It can be a single value, or a comma-separated list or an array.
+`BYDAY` | The day(s) of the week to apply the recurrence to from the following: `MO`, `TU`, `WE`, `TH`, `FR`, `SA`, `SU`. It can be a single value, a comma-separated list or an array. Each day can be preceded by a number, indicating a specific occurence within the interval. For example: `1MO` (the first Monday of the interval), `3MO` (the third Monday), `-1MO` (the last Monday), and so on.
 `BYHOUR` | The hour(s) to apply the recurrence to, from 0 to 23. It can be a single value, or a comma-separated list or an array.
 `BYMINUTE` | The minute(s) to apply the recurrence to, from 0 to 59. It can be a single value, or a comma-separated list or an array.
 `BYSECOND` | The second(s) to apply the recurrence to, from 0 to 60. It can be a single value, or a comma-separated list or an array. **Warning: leap second (i.e. second 60) support is not fully tested.**
@@ -120,6 +120,12 @@ var_dump(isset($rrule[5])); // bool(false)
 
 In addition to the `Iterator` interface and the `ArrayAccess` interface, the methods from the [RRuleInterface](RRuleInterface) are available. Please check the corresponding wiki page.
 
+### `getRule()`
+
+<sub><sup>(version >= 1.4)</sub></sup>
+
+Returns the internal array representing the rule. Useful if you want to populate a web form for example.
+
 ## String representation
 
 ### `rfcString($include_timezone = true)`
@@ -173,6 +179,8 @@ Occurrences are cached the first time they are calculated. If you use the `RRule
 ### `clearCache()`
 
 Calling this method will clear the internal cache of the instance, and force it to recalculate the occurrences next time you try to them.
+
+
 
 ## Examples
 
