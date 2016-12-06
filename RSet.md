@@ -135,6 +135,8 @@ var_dump(isset($rset[4])); // bool(false)
 
 ## Methods
 
+### `RRuleInterface`
+
 In addition to the `Iterator` interface and the `ArrayAccess` interface, the methods from the [RRuleInterface](RRuleInterface) are available. Please check the corresponding wiki page.
 
 ### `getRRules()`

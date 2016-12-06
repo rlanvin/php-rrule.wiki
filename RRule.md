@@ -1,22 +1,28 @@
 ## Creation
 
-A RRule object is an immutable value object, i.e. once instanciated you cannot change the recurrence rule. The constructor accepts an associative array with all the keywords defined in the RFC ("rule parts") as key. The keys and the values are case insensitive.
+A RRule object is an immutable value object. One instanciated you cannot change the recurrence rule.
 
-Example:
+The constructor accepts an associative array with all the keywords defined in the RFC ("rule parts") as key and their value as value. The keys and the values are case insensitive, so you can write `FREQ` or `freq` and `MONTHLY` or `monthly`.
+
+Example: *Every 2 weeks on Monday, starting now*
 
 ```php
-use RRule\RRule;
-
-// every 2 weeks on Monday, starting now
-$rrule = new RRule([
+$rrule = new RRule\RRule([
     'freq' => 'weekly',
     'byday' => 'MO',
     'interval' => 2
 ]);
 ```
 
-The only required key is `FREQUENCY`, which must be one of the following strings:
-`YEARLY`, `MONTHLY`, `WEEKLY`, `DAILY`, `HOURLY`, `MINUTELY` or `SECONDLY`, or one of the following constants `RRule::YEARLY`, `RRule::MONTHLY`, `RRule::WEEKLY`, `RRule::DAILY`, `RRule::HOURLY`, `RRule::MINUTELY` or `RRule::SECONDLY`.
+The only required key is `FREQUENCY`, which must be one of the following:
+
+- `"YEARLY"` (or the constant `RRule::YEARLY`)
+- `"MONTHLY"` (or the constant `RRule::MONTHLY`)
+- `"WEEKLY"` (or the constant `RRule::WEEKLY`)
+- `"DAILY"` (or the constant `RRule::DAILY`)
+- `"HOURLY"` (or the constant `RRule::HOURLY`)
+- `"MINUTELY"` (or the constant `RRule::MINUTELY`)
+- `"SECONDLY"` (or the constant `RRule::SECONDLY`)
 
 Here is a quick description the other parameters. For more details, check the [iCalendar RFC](https://tools.ietf.org/html/rfc5545#page-40).
 
@@ -36,6 +42,16 @@ Name | Description
 `BYMINUTE` | The minute(s) to apply the recurrence to, from 0 to 59. It can be a single value, or a comma-separated list or an array.
 `BYSECOND` | The second(s) to apply the recurrence to, from 0 to 60. It can be a single value, or a comma-separated list or an array. **Warning: leap second (i.e. second 60) support is not fully tested.**
 `BYSETPOS` | The Nth occurrence(s) within the valid occurrences inside a frequency period. It can be a single value, or a comma-separated list or an array. Negative values mean that the count starts from the set. For example, a `bysetpos` of -1 if combined with a `MONTHLY` frequency, and a `byweekday` of `'MO,TU,WE,TH FR'`, will result in the last work day of every month.
+
+Example: *The last workday of the month*
+
+```php
+$rrule = new RRule\RRule([
+    'freq' => 'monthly',
+    'byday' => 'MO,TU,WE,TH,FR',
+    'bysetpos' => -1
+]);
+```
 
 ### Creation from a string
 
@@ -118,7 +134,11 @@ var_dump(isset($rrule[5])); // bool(false)
 
 ## Methods
 
-In addition to the `Iterator` interface and the `ArrayAccess` interface, the methods from the [RRuleInterface](RRuleInterface) are available. Please check the corresponding wiki page.
+### `RRuleInterface`
+
+In addition to the `Iterator` interface and the `ArrayAccess` interface, the methods from the [RRuleInterface](RRuleInterface) are available.
+
+Please check the [corresponding wiki page](RRuleInterface) for a list of all the methods.
 
 ### `getRule()`
 
@@ -180,13 +200,11 @@ Occurrences are cached the first time they are calculated. If you use the `RRule
 
 Calling this method will clear the internal cache of the instance, and force it to recalculate the occurrences next time you try to them.
 
-
-
 ## Examples
 
 These examples were converted from the RFC. More examples can be found in the unit tests.
 
-Daily, for 10 occurrences.
+*Daily, for 10 occurrences.*
 
 ```php
 $rrule = new RRule([
@@ -206,7 +224,7 @@ $rrule = new RRule([
 // 1997-09-11 09:00:00
 ```
 
-Daily until December 24, 1997
+*Daily until December 24, 1997*
 
 ```php
 $rrule = new RRule([
@@ -222,7 +240,7 @@ $rrule = new RRule([
 // 1997-12-23 09:00:00
 ```
 
-Everyday in January, for 3 years.
+*Everyday in January, for 3 years.*
 ```php
 $rrule = new RRule([
     'freq' => 'yearly',
