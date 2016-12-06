@@ -49,6 +49,6 @@ foreach ($rrule as $occurrence ) {
 If you can't find what you are looking for here, check:
 
 - [RFC 5545 section 3.3.10](https://tools.ietf.org/html/rfc5545#section-3.3.10)
-- Check in [the issues labeled "question"](https://github.com/rlanvin/php-rrule/issues?q=is%3Aissue+is%3Aclosed+label%3Aquestion)
+- Check in [the issues labeled "question"](https://github.com/rlanvin/php-rrule/issues?q=is%3Aissue+label%3Aquestion)
 - Check the code (you can use [phpDocumentor](https://www.phpdoc.org/) to generate a nice browsable documentation in HTML)
 - Feel free to open a new issue.

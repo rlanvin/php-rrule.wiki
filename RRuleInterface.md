@@ -88,7 +88,7 @@ $rrule = new RRule([
     'UNTIL' => '2016-12-31'
 ]);
 
-$result = $rrule->getOccurrences('2016-01-01', '2016-01-31');
+$result = $rrule->getOccurrencesBetween('2016-01-01', '2016-01-31');
 print_r($result);
 
 // only the first Monday between 1 January and 31 January
