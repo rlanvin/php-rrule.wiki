@@ -13,8 +13,8 @@ $rrule = new RRule\RRule([
     'FREQ' => 'MONTHLY',
     'INTERVAL' => 1,
     'BYDAY' => '1MO',
-    'DTSTART' => '2015-01-01',
-    'UNTIL' => '2015-12-31'
+    'DTSTART' => '2016-01-01',
+    'UNTIL' => '2016-12-31'
 ]);
 
 foreach ($rrule as $occurrence ) {
