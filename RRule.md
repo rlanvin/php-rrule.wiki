@@ -55,14 +55,26 @@ $rrule = new RRule\RRule([
 
 ### Creation from a string
 
-It is also possible to create a RRule object from an _RFC-like_ syntax by passing a string to the constructor. The string may be a multiple line string, a single line string, or just the `RRULE` property value.
+It is also possible to create a RRule object from an _RFC-like_ syntax by passing a string to the constructor. The string may be a multiple line string (`DTSTART` and `RRULE`), a single line string (only `RRULE`), or just the `RRULE` property value.
+
+`DTSTART` and `RRULE` must be separated by `\n` (LF), or '\r\n' (CRLF).
 
 Example:
 
 ```php
 new RRule('DTSTART;TZID=America/New_York:19970901T090000
-RRULE:FREQ=DAILY;UNTIL=19971224T000000Z;WKST=SU;BYDAY=MO,WE,FR;BYMONTH=1'),
+RRULE:FREQ=DAILY;UNTIL=19971224T000000Z;WKST=SU;BYDAY=MO,WE,FR;BYMONTH=1');
+
+new RRule('RRULE:FREQ=DAILY;UNTIL=19971224T000000Z;WKST=SU;BYDAY=MO,WE,FR;BYMONTH=1');
+
+new RRule('FREQ=DAILY;UNTIL=19971224T000000Z;WKST=SU;BYDAY=MO,WE,FR;BYMONTH=1');
+
+new RRule('FREQ=DAILY', new DateTime('1997-12-24')); // since version 1.5
 ```
+
+**Warning** In [the RFC], `DTSTART` and `RRULE` are two different properties, and therefore must be on a two separate lines. It is *not* valid to have `DTSTART` inside `RRULE`.
+
+For versions >= 1.5 when creating from a string without `DTSTART` you can optionally specify the date to be used in the second argument. By default, current date will be used.
 
 When creating from a string, there is less flexibility on the date formats for `DTSTART` and `UNTIL`. Here is a quick recap of the RFC rules that applies:
 
@@ -72,6 +84,7 @@ Date (`19970901`) | Date |
 Date with local time (`19970901T090000`) | Date with local time | PHP's default timezone will be used
 Date with UTC time (`19970901T090000Z`) | Date with UTC time |
 Date with local time and time zone reference (`TZID=America/New_York:19980119T020000`) | Date with UTC time (`19970901T090000Z`) | There is no way to specify a different timezone for UNTIL in the RFC syntax.
+Provided in the 2nd argument | Date with UTC time (`19970901T090000Z`) | Not recommended, if `UNTIL` is present in the string, so should `DTSTART`
 
 For versions >= 1.3, the lib will throw an `InvalidArgumentException` if the string is invalid.
 

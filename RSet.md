@@ -6,6 +6,26 @@ A `RSet` object is a recurrence set. It can contains multiple recurrence rules (
 
 Contrary to `RRule` objects, a `RSet` is mutable. You can add rules at any time using the following methods.
 
+### Creation from a string
+
+<sub><sup>(version >= 1.5)</sub></sup>
+
+It is also possible to create a RSet object from an _RFC-like_ syntax by passing a string to the constructor. The string consists of multiple lines separated by `\n` (LF), or '\r\n' (CRLF). Each line defines a property: `RRULE`, `EXRULE`, `RDATE`, `EXDATE` and `DTSTART` (there can be only one `DTSTART`).
+
+Example:
+
+```php
+$rset = new RSet(
+    "DTSTART;TZID=America/New_York:19970901T090000
+    RRULE:FREQ=DAILY;COUNT=3
+    EXRULE:FREQ=DAILY;INTERVAL=2;COUNT=1
+    EXDATE;TZID=America/New_York:19970903T090000
+    RDATE;TZID=America/New_York:19970904T090000"
+);
+```
+
+When creating from a string without `DTSTART` you can optionally specify the date to be used in the second argument. By default, current date will be used.
+
 ### `addRRule($rrule)`
 
 Add a recurrence rule to the set.
