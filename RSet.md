@@ -10,7 +10,7 @@ Contrary to `RRule` objects, a `RSet` is mutable. You can add rules at any time 
 
 <sub><sup>(version >= 1.5)</sub></sup>
 
-It is also possible to create a RSet object from an _RFC-like_ syntax by passing a string to the constructor. The string consists of multiple lines separated by `\n` (LF), or '\r\n' (CRLF). Each line defines a property: `RRULE`, `EXRULE`, `RDATE`, `EXDATE` and `DTSTART` (there can be only one `DTSTART`).
+It is also possible to create a RSet object from an _RFC-like_ syntax by passing a string to the constructor. The string consists of multiple lines separated by `\n` (LF), or `\r\n` (CRLF). Each line defines a property: `RRULE`, `EXRULE`, `RDATE`, `EXDATE` and `DTSTART` (there can be only one `DTSTART`).
 
 Example:
 

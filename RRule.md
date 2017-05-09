@@ -57,7 +57,7 @@ $rrule = new RRule\RRule([
 
 It is also possible to create a RRule object from an _RFC-like_ syntax by passing a string to the constructor. The string may be a multiple line string (`DTSTART` and `RRULE`), a single line string (only `RRULE`), or just the `RRULE` property value.
 
-`DTSTART` and `RRULE` must be separated by `\n` (LF), or '\r\n' (CRLF).
+`DTSTART` and `RRULE` must be separated by `\n` (LF), or `\r\n` (CRLF).
 
 Example:
 
@@ -72,7 +72,7 @@ new RRule('FREQ=DAILY;UNTIL=19971224T000000Z;WKST=SU;BYDAY=MO,WE,FR;BYMONTH=1');
 new RRule('FREQ=DAILY', new DateTime('1997-12-24')); // since version 1.5
 ```
 
-**Warning** In [the RFC], `DTSTART` and `RRULE` are two different properties, and therefore must be on a two separate lines. It is *not* valid to have `DTSTART` inside `RRULE`.
+**Warning** In [the RFC](https://tools.ietf.org/html/rfc5545), `DTSTART` and `RRULE` are two different properties, and therefore must be on a two separate lines. It is *not* valid to have `DTSTART` inside `RRULE`.
 
 For versions >= 1.5 when creating from a string without `DTSTART` you can optionally specify the date to be used in the second argument. By default, current date will be used.
 
@@ -180,6 +180,8 @@ Name | Description
 `date_formatter` | A function that will be called to format `DTSTART` and `UNTIL` (if applicable). Default is to use the PHP `intl` extension if loaded, or format the date as `Y-m-d H:i:s`. If you wish to provide your own, the method takes a `\DateTime` object as first and only argument.
 `date_format` | Only if `intl` extension is available. One of the `IntlDateFormatter` [predefined constants](http://php.net/manual/en/class.intldateformatter.php). Default is `IntlDateFormatter::SHORT`
 `time_format` | Only if `intl` extension is available. One of the  `IntlDateFormatter` [predefined constants](http://php.net/manual/en/class.intldateformatter.php). Default is `IntlDateFormatter::NONE`, `IntlDateFormatter::SHORT` or `IntlDateFormatter::LONG` depending how much the time part is relevant to the rule.
+`explicit_infinite` | Explicitely say if the rule is infinite (default true). Example: *Every day, forever*. <sub><sup>(version >= 1.5)</sub></sup>
+`include_start` | Include the start date (default true). Example: *Every day, starting from Mon, 01 Sep 1997*. <sub><sup>(version >= 1.5)</sub></sup>
 
 Examples:
 
