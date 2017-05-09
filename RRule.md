@@ -88,6 +88,8 @@ Provided in the 2nd argument | Date with UTC time (`19970901T090000Z`) | Not rec
 
 For versions >= 1.3, the lib will throw an `InvalidArgumentException` if the string is invalid.
 
+For versions >= 1.5, the factory method `RRule::createFromRfcString()` can be used to parse a string and create either a `RRule` or a `RSet` object, depending on the string.
+
 ## Iteration
 
 An instance of `RRule` can be used directly in a `foreach` loop to obtain occurrences. This is most efficient way to use this class, as the occurrences are only computed one at the time, as you need them.

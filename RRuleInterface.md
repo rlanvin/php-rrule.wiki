@@ -49,9 +49,11 @@ $rrule = new RRule([
 count($rrule); // 366, it's a leap year!
 ```
 
-### `getOccurrences()`
+### `getOccurrences($limit)`
 
-Returns an array of all occurrences (as `DateTime`), for finite rules only. This method will throw a `LogicException` if the rule has not `COUNT` or `UNTIL` part, as there is an infinity of occurrences.
+<sub><sup>`$limit` available in version >= 1.5</sub></sup>
+
+Returns an array of occurrences (as `DateTime`). When `$limit` is 0 (default), it will return all occurrences. This method will throw a `LogicException` if the rule has not `COUNT` or `UNTIL` part, as there is an infinity of occurrences.
 
 Note: you do not need this method if you just want to traverse the rule, you can use the object directly in a `foreach`.
 
@@ -68,9 +70,11 @@ $result = $rrule->getOccurrences(); // an array of DateTime objects
 ```
 
 
-### `getOccurrencesBetween($begin, $end)`
+### `getOccurrencesBetween($begin, $end, $limit)`
 
-Returns an array of all occurrences between `$begin` and `$end` (included). Both dates can be given as a string understandable by PHP's `DateTime` constructor (for example `2015-07-01 14:46:30`) a UNIX Timestamp (as `int`) or a `DateTime` object, or `null`.
+<sub><sup>`$limit` available in version >= 1.5</sub></sup>
+
+Returns an array of occurrences between `$begin` and `$end` (included). When `$limit` is 0 (default), it will return all occurrences. Both dates can be given as a string understandable by PHP's `DateTime` constructor (for example `2015-07-01 14:46:30`) a UNIX Timestamp (as `int`) or a `DateTime` object, or `null`.
 
 * If `$begin` is `null` this method will return all occurrences before `$end`.
 * If `$end` is `null` this method will return all occurrences after `$begin`. If the rule is infinite (no `COUNT` or `UNTIL`) it will throw a `LogicException`.

@@ -26,6 +26,8 @@ $rset = new RSet(
 
 When creating from a string without `DTSTART` you can optionally specify the date to be used in the second argument. By default, current date will be used.
 
+The factory method `RRule::createFromRfcString()` can be used to parse a string and create either a `RRule` or a `RSet` object, depending on the string.
+
 ### `addRRule($rrule)`
 
 Add a recurrence rule to the set.
