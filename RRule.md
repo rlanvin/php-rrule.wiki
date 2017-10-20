@@ -182,6 +182,7 @@ Name | Description
 `time_format` | Only if `intl` extension is available. One of the  `IntlDateFormatter` [predefined constants](http://php.net/manual/en/class.intldateformatter.php). Default is `IntlDateFormatter::NONE`, `IntlDateFormatter::SHORT` or `IntlDateFormatter::LONG` depending how much the time part is relevant to the rule.
 `explicit_infinite` | Explicitely say if the rule is infinite (default true). Example: *Every day, forever*. <sub><sup>(version >= 1.5)</sub></sup>
 `include_start` | Include the start date (default true). Example: *Every day, starting from Mon, 01 Sep 1997*. <sub><sup>(version >= 1.5)</sub></sup>
+`include_until` | Include the until date or count (default true). <sub><sup>(version >= 1.6)</sub></sup>
 
 Examples:
 
@@ -207,7 +208,7 @@ echo $rule->humanReadable(['date_formatter' => function($date) { return $date->f
 
 ### Translations
 
-Translations files are stored in `src\i18n` folder. If your favorite language is missing, feel free to add it and submit a pull request!
+Translations files are stored in `src/i18n` folder. If your favorite language is missing, feel free to add it and submit a pull request!
 
 ## Cache
 
