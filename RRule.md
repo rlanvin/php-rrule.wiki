@@ -183,6 +183,7 @@ Name | Description
 `explicit_infinite` | Explicitely say if the rule is infinite (default true). Example: *Every day, forever*. <sub><sup>(version >= 1.5)</sub></sup>
 `include_start` | Include the start date (default true). Example: *Every day, starting from Mon, 01 Sep 1997*. <sub><sup>(version >= 1.5)</sub></sup>
 `include_until` | Include the until date or count (default true). <sub><sup>(version >= 1.6)</sub></sup>
+`custom_path` | Filesystem path to look for custom translation. If the option is present, it'll first look for a file in this folder before looking into the default folder. <sub><sup>(version >= 2.0)</sub></sup>
 
 Examples:
 

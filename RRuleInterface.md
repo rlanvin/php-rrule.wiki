@@ -3,8 +3,13 @@ Any [`RRule`](RRule) or [`RSet`](Rset) object will implement this interface and 
 - [`isFinite`](#isfinite-and-isinfinite)
 - [`isInfinite`](#isfinite-and-isinfinite)
 - [`count`](#count)
-- [`getOccurrences`](#getoccurrences)
-- [`getOccurrencesBetween`](#getoccurrencesbetweenbetweenbegin-end)
+- [`getOccurrences`](#getoccurrenceslimit)
+- [`getOccurrencesBetween`](#getoccurrencesbetweenbegin-end-limit)
+- [`getOccurrencesBefore`](#)
+- [`getOccurrencesAfter`](#)
+- [`getNthOccurrencesBefore`](#)
+- [`getNthOccurrencesAfter`](#)
+- [`getNthOccurrencesFrom`](#)
 - [`occursAt`](#occursatdatetime)
 
 ## Methods
@@ -106,6 +111,35 @@ print_r($result);
 //         )
 // )
 ```
+
+### `getOccurrencesBefore($date, $inclusive = false, $limit = null)`
+<sub><sup>(version >= 2.0)</sub></sup>
+
+Return all the occurrences before a date. `$inclusive` indicates whether or not
+to include `$date` if date is an occurrence. `$limit` limits the amound of occurrences
+(`0`, `null` or `false` for everything).
+
+### `getOccurrencesAfter($date, $inclusive = false, $limit = null)`
+<sub><sup>(version >= 2.0)</sub></sup>
+
+Return all the occurrences after a date. `$inclusive` indicates whether or not
+to include `$date` if date is an occurrence. `$limit` limits the amound of occurrences
+(`0`, `null` or `false` for everything).
+
+### `getNthOccurrencesBefore($date, $index)`
+<sub><sup>(version >= 2.0)</sub></sup>
+
+Return the Nth occurrence before a date (non inclusive).
+
+### `getNthOccurrencesAfter($date, $index)`
+<sub><sup>(version >= 2.0)</sub></sup>
+
+Return the Nth occurrence after a date (non inclusive).
+
+### `getNthOccurrencesFrom($date, $index)`
+<sub><sup>(version >= 2.0)</sub></sup>
+
+Return the Nth occurrence before (if `$index` is negative) or after (if `$index` is positive) a date (non inclusive). 
 
 ### `occursAt($datetime)`
 
