@@ -5,11 +5,11 @@ Any [`RRule`](RRule) or [`RSet`](Rset) object will implement this interface and 
 - [`count`](#count)
 - [`getOccurrences`](#getoccurrenceslimit)
 - [`getOccurrencesBetween`](#getoccurrencesbetweenbegin-end-limit)
-- [`getOccurrencesBefore`](#)
-- [`getOccurrencesAfter`](#)
-- [`getNthOccurrencesBefore`](#)
-- [`getNthOccurrencesAfter`](#)
-- [`getNthOccurrencesFrom`](#)
+- [`getOccurrencesBefore`](#getoccurrencesbeforedate-inclusive--false-limit--null)
+- [`getOccurrencesAfter`](#getoccurrencesafterdate-inclusive--false-limit--null)
+- [`getNthOccurrencesBefore`](#getnthoccurrencesbeforedate-index)
+- [`getNthOccurrencesAfter`](#getnthoccurrencesafterdate-index)
+- [`getNthOccurrencesFrom`](#getnthoccurrencesfromdate-index)
 - [`occursAt`](#occursatdatetime)
 
 ## Methods
