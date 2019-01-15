@@ -162,4 +162,4 @@ $rrule->occursAt('2016-01-07'); // false
 
 ## Note
 
-The RRule interface extends the following interfaces: `Iterator`, `ArrayAccess` and `Countable`.
+The RRule interface extends the following interfaces: `IteratorAggregate`, `ArrayAccess` and `Countable`.

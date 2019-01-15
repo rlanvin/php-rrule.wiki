@@ -84,6 +84,14 @@ $rset->addDate('1997-09-04 09:00');
 // 1997-09-09 09:00
 ```
 
+### `removeDate($date)`
+
+<sub><sup>(version >= 2.1)</sub></sup>
+
+### `clearDates()`
+
+<sub><sup>(version >= 2.1)</sub></sup>
+
 ### `addExRule($exrule)`
 
 Add a recurrence rule to the set for exclusion. Any occurrence matching this rule will be removed for the end results.
@@ -129,6 +137,14 @@ foreach ( $rset as $occurrence ) {
 // Mon, 08 Sep 1997 09:00:00 +0000
 // Wed, 10 Sep 1997 09:00:00 +0000
 ```
+
+### `removeExDate($date)`
+
+<sub><sup>(version >= 2.1)</sub></sup>
+
+### `clearExDates()`
+
+<sub><sup>(version >= 2.1)</sub></sup>
 
 ## ArrayAccess
 
