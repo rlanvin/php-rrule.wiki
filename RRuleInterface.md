@@ -7,9 +7,9 @@ Any [`RRule`](RRule) or [`RSet`](Rset) object will implement this interface and 
 - [`getOccurrencesBetween`](#getoccurrencesbetweenbegin-end-limit)
 - [`getOccurrencesBefore`](#getoccurrencesbeforedate-inclusive--false-limit--null)
 - [`getOccurrencesAfter`](#getoccurrencesafterdate-inclusive--false-limit--null)
-- [`getNthOccurrencesBefore`](#getnthoccurrencesbeforedate-index)
-- [`getNthOccurrencesAfter`](#getnthoccurrencesafterdate-index)
-- [`getNthOccurrencesFrom`](#getnthoccurrencesfromdate-index)
+- [`getNthOccurrenceBefore`](#getnthoccurrencesbeforedate-index)
+- [`getNthOccurrenceAfter`](#getnthoccurrencesafterdate-index)
+- [`getNthOccurrenceFrom`](#getnthoccurrencesfromdate-index)
 - [`occursAt`](#occursatdatetime)
 
 ## Methods
@@ -126,17 +126,17 @@ Return all the occurrences after a date. `$inclusive` indicates whether or not
 to include `$date` if date is an occurrence. `$limit` limits the amound of occurrences
 (`0`, `null` or `false` for everything).
 
-### `getNthOccurrencesBefore($date, $index)`
+### `getNthOccurrenceBefore($date, $index)`
 <sub><sup>(version >= 2.0)</sub></sup>
 
 Return the Nth occurrence before a date (non inclusive).
 
-### `getNthOccurrencesAfter($date, $index)`
+### `getNthOccurrenceAfter($date, $index)`
 <sub><sup>(version >= 2.0)</sub></sup>
 
 Return the Nth occurrence after a date (non inclusive).
 
-### `getNthOccurrencesFrom($date, $index)`
+### `getNthOccurrenceFrom($date, $index)`
 <sub><sup>(version >= 2.0)</sub></sup>
 
 Return the Nth occurrence before (if `$index` is negative) or after (if `$index` is positive) a date (non inclusive). 
