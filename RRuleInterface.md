@@ -7,9 +7,9 @@ Any [`RRule`](RRule) or [`RSet`](Rset) object will implement this interface and 
 - [`getOccurrencesBetween`](#getoccurrencesbetweenbegin-end-limit)
 - [`getOccurrencesBefore`](#getoccurrencesbeforedate-inclusive--false-limit--null)
 - [`getOccurrencesAfter`](#getoccurrencesafterdate-inclusive--false-limit--null)
-- [`getNthOccurrenceBefore`](#getnthoccurrencesbeforedate-index)
-- [`getNthOccurrenceAfter`](#getnthoccurrencesafterdate-index)
-- [`getNthOccurrenceFrom`](#getnthoccurrencesfromdate-index)
+- [`getNthOccurrenceBefore`](#getnthoccurrencebeforedate-index)
+- [`getNthOccurrenceAfter`](#getnthoccurrenceafterdate-index)
+- [`getNthOccurrenceFrom`](#getnthoccurrencefromdate-index)
 - [`occursAt`](#occursatdatetime)
 
 ## Methods
