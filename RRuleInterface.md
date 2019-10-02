@@ -145,7 +145,7 @@ Return the Nth occurrence before (if `$index` is negative) or after (if `$index`
 
 Returns true if `$datetime` is an occurrence of the rule, or false otherwise. `$datetime` can be a string understandable by PHP's `DateTime` constructor (for example `2015-07-01 14:46:30`) a UNIX Timestamp (as `int`) or a `DateTime` object.
 
-**Note:** If you are working with events, remember that there is no notion of duration. In other words, this method will tell you if a event _starts_ as `$datetime`, but **not** if an event is still ongoing at `$datetime`. If you want the later behavior, you should call `getOccurencesBetween()` with "datetime - duration" and "datetime".
+**Note:** If you are working with events, remember that there is no notion of duration. In other words, this method will tell you if a event _starts_ as `$datetime`, but **not** if an event is still ongoing at `$datetime`. If you want the later behavior, you should call `getOccurrencesBetween()` with "datetime - duration" and "datetime".
 
 Example: *Every other week*
 
