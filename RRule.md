@@ -28,7 +28,7 @@ Here is a quick description the other parameters. For more details, check the [i
 
 Name | Description
 -----|------------
-`DTSTART` | The recurrence start date and time. Can be given as a string understandable by PHP's `DateTime` constructor (for example `2015-07-01 14:46:30`) a UNIX Timestamp (as `int`) or a `DateTime` object. If no timezone is provided, the default PHP timezone will be used. Default is _now_. Unlike documented in the RFC, this is not necessarily the first recurrence instance, unless it does fit in the specified rule.
+`DTSTART` | The recurrence start date and time. Can be given as a string understandable by PHP's `DateTime` constructor (for example `2015-07-01 14:46:30`) a UNIX Timestamp (as `int`) or a `DateTime` object. If no timezone is provided, the default PHP timezone will be used. Default is _now_. Unlike documented in the RFC, this is not necessarily the first recurrence instance, unless it does fit in the specified rule. Note that the microseconds component will be set to 0.
 `INTERVAL` | The interval between each `FREQUENCY` iteration. For example, when using `YEARLY`, an interval of 2 means once every two years, but with `HOURLY`, it means once every two hours. Default is 1.
 `WKST` | The week start day. Must be one of the following strings `MO`, `TU`, `WE`, `TH`, `FR`, `SA`, `SU`. This will affect recurrences based on weekly periods. Default is `MO` (Monday).
 `COUNT` | How many occurrences will be generated.
@@ -287,3 +287,4 @@ $rrule = new RRule([
 * The current algorithm to compute occurrences is faster at lower frequencies and slower at higher the frequencies. So `YEARLY` is faster that `MONTHLY` which is faster than `WEEKLY` and so on. So if you want to achieve the fastest calculation time, whenever possible, try to use the lowest possible frequency. For example, to get "every day in january" it is slightly faster to write `['freq' => 'yearly','bymonth' => 1,'bymonthday' => range(1,31)]` rather than `['freq' => 'daily','bymonth' => 1]`.
 * Computing all occurrences of rule might get noticeably slow with very high frequencies (`MINUTELY` or `SECONDELY`) if the rule last a long period of time (such as many years).
 * Some perfectly RFC-compliant rules are actually impossible and will produce no result. For example "every year, on week 40, in February" (week 40 will never occur in February). In a cases like that, the library will still try to find occurrences, because the rule is technically valid, before returning an empty set once all the possibilities have been exhausted.
+* To avoid issues with date comparison, this library ignores microseconds. Any microseconds provided as input, or created by default (starting PHP 7.1) are reset to 0.
